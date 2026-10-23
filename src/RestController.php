@@ -2013,12 +2013,6 @@ class RestController extends \CI_Controller
         $origin = '';
       }
 
-      if (ENVIRONMENT != 'production') {
-        header('Access-Control-Allow-Origin: ' . $origin);
-        header('Access-Control-Allow-Headers: ' . $allowed_headers);
-        header('Access-Control-Allow-Methods: ' . $allowed_methods);
-      }
-
       // If the origin domain is in the allowed_cors_origins list, then add the Access Control headers
       if (in_array($origin, $this->config->item('allowed_cors_origins'))) {
         header('Access-Control-Allow-Origin: ' . $origin);
